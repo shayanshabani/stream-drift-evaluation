@@ -1,0 +1,6 @@
+Stream,No-Change acc. (%),Majority-class acc. (%),Best classifier acc. (%),Classifiers with kappa_t < 0
+CovtypeNorm,90.63790637906379,66.751,93.562,"HT, HAT"
+Airlines,59.37559375593756,64.124,66.69800000000001,-
+S1_AGR_Abrupt,52.88352883528835,52.54,82.21300000000001,-
+S2_SEA_Gradual,53.67353673536736,62.076,88.309,-
+S3_LED_Mixed,10.07910079100791,10.224,71.96000000000001,-

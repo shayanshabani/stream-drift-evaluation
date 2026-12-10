@@ -1,0 +1,6 @@
+Classifier,Avg. rank (accuracy),Avg. rank (kappa),Avg. rank (kappa_t),Mean accuracy (%)
+ARF,2.0,2.0,2.0,78.941
+LB,2.2,2.2,2.2,79.74140000000003
+HAT,3.2,3.2,3.2,77.756
+HT,3.6,3.8,3.6,74.99680000000001
+KNN,4.0,3.8,4.0,72.846

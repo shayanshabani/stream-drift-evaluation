@@ -1,0 +1,1 @@
+Intel(R) Core(TM) i7-1065G7 CPU @ 1.30GHz, 15 GB RAM, Linux 7.0.0-48-generic, Python 3.12.15
