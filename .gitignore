@@ -1,0 +1,45 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.ipynb_checkpoints/
+
+# Virtual environments
+.venv/
+venv/
+env/*
+!env/requirements.txt
+
+# Datasets and generated streams (the code regenerates / downloads them)
+data/
+*.arff
+*.arff.gz
+*.csv.gz
+
+# Logs and temporary files
+*.log
+*.tmp
+nohup.out
+
+# LaTeX build files (report)
+*.aux
+*.bbl
+*.blg
+*.fdb_latexmk
+*.fls
+*.out
+*.synctex.gz
+*.toc
+*.lof
+*.lot
+
+# Editors / OS
+.vscode/
+.idea/
+*.swp
+.DS_Store
+Thumbs.db
+
+# Assignment description (course material, not part of the solution)
+cs533Fall2026AssignmentNo3.pdf
