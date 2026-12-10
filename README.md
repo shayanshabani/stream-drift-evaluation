@@ -12,11 +12,15 @@ src/
   config.py           shared settings (paths, N, drift positions, seeds, window size)
   streams.py          builds / saves / loads the 5 streams (used by all parts)
   utils.py            small helpers (saving tables, hardware info)
+  methods.py          the 5 classifiers and 9 detectors (one place for all settings)
+  detection.py        error signal, running a detector, scoring alarms
   part1_streams.py    Part 1: generate synthetic streams + stream properties table
+  part2_methods.py    Part 2: settings tables, smoke test, detector screening
 env/
   requirements.txt    pinned Python packages
 report/
   part1.md            write-up of Part 1
+  part2.md            write-up of Part 2
 results/              generated tables (.csv and .md)
 figures/              generated plots (.png)
 data/                 datasets and generated ARFF files (not in git, re-created by the code)
@@ -44,6 +48,7 @@ Run the scripts from the repository root, with the virtual environment active:
 ```bash
 python src/part1_streams.py              # Part 1
 python src/part1_streams.py --overwrite  # regenerate the synthetic ARFF files
+python src/part2_methods.py              # Part 2 (needs the Part 1 streams)
 ```
 
 The real datasets (CovtypeNorm and Airlines, about 20 MB) are downloaded into
@@ -57,6 +62,7 @@ streams from these files.
 | Part | Tables (`results/`) | Figures (`figures/`) |
 |------|---------------------|----------------------|
 | 1 | `part1_stream_properties`, `part1_majority_share_per_window` | `part1_class_distribution.png` |
+| 2 | `part2_classifiers`, `part2_detectors`, `part2_smoke_test`, `part2_detector_screening` | – |
 
 ## Hardware and running time
 
@@ -66,3 +72,4 @@ streams from these files.
 | Script | Running time on this machine |
 |--------|------------------------------|
 | `part1_streams.py` | about 25 s (including the first download of the real datasets) |
+| `part2_methods.py` | about 35 s |

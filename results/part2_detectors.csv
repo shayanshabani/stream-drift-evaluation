@@ -1,0 +1,10 @@
+Detector,Family,Default hyperparameters,Sensitivity parameter,Grid (Part 3.2),Selected
+DDM,A. Statistical process control,"min_n_instances=30, warning_level=2.0, out_control_level=3.0",out_control_level,"2, 2.5, 3, 3.5, 4, 5",
+RDDM,A. Statistical process control,"min_n_instances=129, warning_level=1.773, drift_level=2.258, max_size_concept=40000, min_size_concept=7000, warning_limit=1400",drift_level,"1.8, 2, 2.258, 2.5, 3, 3.5",
+HDDMAverage,A. Statistical process control,"drift_confidence=0.001, warning_confidence=0.005, test_type=Two-sided",drift_confidence,"1e-06, 1e-05, 0.0001, 0.001, 0.005",yes
+HDDMWeighted,A. Statistical process control,"drift_confidence=0.001, warning_confidence=0.005, lambda_=0.05, test_type=Two-sided",drift_confidence,"1e-06, 1e-05, 0.0001, 0.001, 0.005",
+CUSUM,B. Sequential analysis,"min_n_instances=30, delta=0.005, lambda_=50",lambda_,"10, 25, 50, 75, 100, 150",yes
+PageHinkley,B. Sequential analysis,"min_n_instances=30, delta=0.005, lambda_=50.0, alpha=0.9999",lambda_,"10, 25, 50, 75, 100, 150",
+ADWIN,C. Window-based,delta=0.002,delta,"1e-05, 0.0001, 0.001, 0.002, 0.01, 0.05",yes
+SEED,C. Window-based,"delta=0.05, block_size=32, epsilon_prime=0.01, alpha=0.8, compress_term=75",delta,"0.001, 0.01, 0.05, 0.1, 0.2",
+STEPD,C. Window-based,"window_size=30, alpha_drift=0.003, alpha_warning=0.05",alpha_drift,"1e-05, 0.0001, 0.001, 0.003, 0.01",
