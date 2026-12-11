@@ -10,7 +10,7 @@ Later parts only need two functions from here:
 
 import json
 
-import config  # noqa: F401  (sets CAPYMOA_DATASETS_DIR before capymoa is used)
+import config  
 from config import (
     DRIFT_POSITIONS,
     GRADUAL_WIDTH,
@@ -31,7 +31,7 @@ from capymoa.stream.generator import (
 )
 
 
-# ------------------------------------------------------------------ Table 1
+# Table 1
 def _make_drift(kind):
     """Return a function that builds a drift of the given kind at a position."""
     if kind == "abrupt":
@@ -82,7 +82,7 @@ def build_synthetic_stream(name):
     return DriftStream(stream=parts)
 
 
-# ------------------------------------------------------------------ saving
+# saving
 def _paths(name):
     return SYNTHETIC_DIR / f"{name}.arff", SYNTHETIC_DIR / f"{name}_drifts.json"
 
@@ -125,7 +125,7 @@ def generate_synthetic_streams(overwrite=False):
         print(f"[saved] {name}: {arff_path.name}, {json_path.name}")
 
 
-# ------------------------------------------------------------------ loading
+# loading
 def load_stream(name):
     """Return a fresh stream (starting at instance 1) for one of the 5 streams.
 

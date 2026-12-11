@@ -87,7 +87,7 @@ class OracleDetector:
         return self.in_change
 
 
-# ====================================================================== learners
+# learners
 def single_learner(config_name, stream_name, detector_params=None):
     """Factory for the (a) configurations: schema -> new learner."""
     if config_name in ("HT", "HAT"):
@@ -123,7 +123,7 @@ def stress_settings():
     return settings
 
 
-# ====================================================================== running
+# running
 def record(r, **info):
     """Keep the metrics of one run (the error signal is stored separately)."""
     learner = r["learner"]
@@ -185,7 +185,7 @@ def load_results():
     return pd.DataFrame(saved["runs"]), dict(np.load(SIGNALS_FILE))
 
 
-# ====================================================================== tables
+# tables
 def wide(df, group, value, configs):
     t = df[df.group == group].pivot(index="stream", columns="config", values=value)
     return t.reindex(index=ALL_STREAMS, columns=configs)
@@ -314,7 +314,7 @@ def windowed_table(df):
         [f"{(w + 1) * WINDOW_SIZE // 1000}k" for w in range(N_INSTANCES // WINDOW_SIZE)])
 
 
-# ====================================================================== plots
+# plots
 SINGLE_STYLE = {
     "HT": {"color": CLASSIFIER_STYLE["HT"]["color"], "marker": "o", "ls": "-"},
     "HAT": {"color": CLASSIFIER_STYLE["HAT"]["color"], "marker": "s", "ls": "-"},
@@ -415,7 +415,7 @@ def plot_f1_vs_gain(points):
     return save(fig, FIGURES_DIR / "f1_vs_gain.png")
 
 
-# ====================================================================== main
+# main
 def analyse():
     df, errors = load_results()
     for name, table in main_tables(df).items():

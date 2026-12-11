@@ -11,7 +11,7 @@ folder the scripts are started from.
 import os
 from pathlib import Path
 
-# ---------------------------------------------------------------- paths
+# paths
 ROOT_DIR = Path(__file__).resolve().parent.parent
 DATA_DIR = ROOT_DIR / "data"                 # real datasets (auto-downloaded)
 SYNTHETIC_DIR = DATA_DIR / "synthetic"       # generated ARFF + drift JSON files
@@ -20,7 +20,7 @@ REPORT_DIR = ROOT_DIR / "report"             # one folder per part: README + tab
 # Must be set before capymoa.datasets is used.
 os.environ.setdefault("CAPYMOA_DATASETS_DIR", str(DATA_DIR))
 
-# ---------------------------------------------------------------- streams
+# streams
 N_INSTANCES = 100_000                        # every stream is cut to this length
 DRIFT_POSITIONS = [20_000, 40_000, 60_000, 80_000]
 GRADUAL_WIDTH = 5_000
@@ -29,7 +29,7 @@ REAL_STREAMS = ["CovtypeNorm", "Airlines"]
 SYNTHETIC_STREAMS = ["S1_AGR_Abrupt", "S2_SEA_Gradual", "S3_LED_Mixed"]
 ALL_STREAMS = REAL_STREAMS + SYNTHETIC_STREAMS
 
-# ---------------------------------------------------------------- evaluation
+# evaluation
 WINDOW_SIZE = 5_000                          # N / 20 windows for prequential accuracy
 RANDOM_SEED = 1
 ENSEMBLE_SIZE = 10

@@ -64,7 +64,7 @@ def metric_row(scores):
             "Mean delay": scores["delay"]}
 
 
-# ====================================================================== default settings
+# default settings
 def evaluate_defaults(signals):
     """Alarms of every detector (default settings) on every stream."""
     return {det: {s: run_detector(make_detector(det), signals[s]) for s in SYNTHETIC_STREAMS}
@@ -147,7 +147,7 @@ def shared_events(alarms):
     return missed + shared_fp
 
 
-# ====================================================================== sensitivity
+# sensitivity
 def sensitivity_analysis(signals):
     """Repeat the scoring for every value of the main parameter (Table 3)."""
     pooled, detail = [], []
@@ -174,7 +174,7 @@ def values_as_text(df):
     return out
 
 
-# ====================================================================== plots
+# plots
 def plot_timeline(signals, alarms):
     """Per stream: HT error rate on top, alarms of each detector below."""
     fig, axes = plt.subplots(2 * len(SYNTHETIC_STREAMS), 1, figsize=(10, 10), sharex=True,
@@ -301,7 +301,7 @@ def plot_sensitivity(pooled, detail):
     return save(fig, FIGURES_DIR / "sensitivity.png")
 
 
-# ====================================================================== main
+# main
 def main():
     config.ensure_dirs()
     print("== HoeffdingTree error signals")

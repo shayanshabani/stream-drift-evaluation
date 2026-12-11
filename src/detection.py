@@ -27,9 +27,9 @@ def hoeffding_error_signal(stream_name, n=N_INSTANCES):
     errors = np.zeros(n, dtype=np.int8)
     for t in range(n):
         instance = stream.next_instance()
-        prediction = predicted_index(tree.predict(instance))   # test ...
+        prediction = predicted_index(tree.predict(instance))   # test 
         errors[t] = prediction != instance.y_index
-        tree.train(instance)                                    # ... then train
+        tree.train(instance)                                    # then train
     return errors
 
 

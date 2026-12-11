@@ -13,7 +13,7 @@ experiment uses exactly the same settings:
 
 import inspect
 
-import config  # noqa: F401
+import config 
 from config import ENSEMBLE_SIZE, RANDOM_SEED
 
 from capymoa import drift
@@ -26,7 +26,7 @@ from capymoa.classifier import (
     LeveragingBagging,
 )
 
-# ---------------------------------------------------------------- classifiers
+# classifiers
 # name -> (CapyMOA class, settings that differ from the CapyMOA defaults,
 #          how the model copes with drift)
 CLASSIFIERS = {
@@ -54,7 +54,7 @@ def make_classifier(name, schema, **overrides):
     return cls(schema=schema, random_seed=RANDOM_SEED, **params, **overrides)
 
 
-# ---------------------------------------------------------------- detectors
+# detectors
 # All nine detectors of Table 2, with their family.
 DETECTOR_FAMILIES = {
     "DDM": "A. Statistical process control",
@@ -108,7 +108,7 @@ def predicted_index(prediction):
     return 0 if prediction is None else prediction
 
 
-# ---------------------------------------------------------------- Part 3.3
+# Part 3.3
 class DriftResetHT(Classifier):
     """HoeffdingTree that is replaced by a new, empty tree when the detector fires.
 
@@ -138,12 +138,12 @@ class DriftResetHT(Classifier):
 
     def train(self, instance):
         self.n_trained += 1
-        error = predicted_index(self.model.predict(instance)) != instance.y_index   # (1)
+        error = predicted_index(self.model.predict(instance)) != instance.y_index  
         self.detector.add_element(float(error))
-        if self.detector.detected_change():                                         # (2)
+        if self.detector.detected_change():                                         
             self.model = make_classifier("HT", self.schema)
             self.resets.append(self.n_trained)
-        self.model.train(instance)                                                  # (3)
+        self.model.train(instance)                                                  
 
 
 def arf_drift_count(arf):
