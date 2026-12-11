@@ -41,5 +41,6 @@ nohup.out
 .DS_Store
 Thumbs.db
 
-# Assignment description (course material, not part of the solution)
-cs533Fall2026AssignmentNo3.pdf
+# Assignment description
+#cs533Fall2026AssignmentNo3.pdf
+sample-latex/
