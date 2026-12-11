@@ -18,6 +18,12 @@ CLASSIFIER_STYLE = {
     for i, name in enumerate(["HT", "HAT", "KNN", "LB", "ARF"])
 }
 
+# Detectors use the next palette slots, so they never share a colour with a classifier.
+DETECTOR_STYLE = {
+    name: {"color": PALETTE[5 + i], "marker": MARKERS[5 + i]}
+    for i, name in enumerate(["HDDMAverage", "CUSUM", "ADWIN"])
+}
+
 plt.rcParams.update({
     "figure.dpi": 100,
     "savefig.dpi": 150,

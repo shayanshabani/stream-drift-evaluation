@@ -16,17 +16,18 @@ from collections import Counter
 
 import config
 from config import (
-    FIGURES_DIR,
     N_INSTANCES,
-    RESULTS_DIR,
     SYNTHETIC_STREAMS,
     WINDOW_SIZE,
     ALL_STREAMS,
+    part_dirs,
 )
 from streams import generate_synthetic_streams, load_drifts, load_stream
 from utils import save_table
 
 import matplotlib
+
+TABLES_DIR, FIGURES_DIR = part_dirs("part1")
 
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt  # noqa: E402
@@ -105,7 +106,8 @@ def plot_class_distribution(all_shares):
     fig.suptitle("Class distribution over time (dashed = drift centre, "
                  "grey = gradual drift window)", fontsize=10)
     fig.tight_layout()
-    path = FIGURES_DIR / "part1_class_distribution.png"
+    path = FIGURES_DIR / "class_distribution.png"
+    path.parent.mkdir(parents=True, exist_ok=True)
     fig.savefig(path, dpi=150, bbox_inches="tight")
     plt.close(fig)
     return path
@@ -135,7 +137,7 @@ def main():
         print(f"  {name}: {len(labels):,} instances read")
 
     table = pd.DataFrame(rows)
-    md = save_table(table, RESULTS_DIR / "part1_stream_properties", float_fmt="%.2f")
+    md = save_table(table, TABLES_DIR / "stream_properties", float_fmt="%.2f")
     print("\n" + md + "\n")
 
     # Majority-class share per window: useful later to explain kappa_t and
@@ -144,10 +146,10 @@ def main():
                         for name, (shares, _) in all_shares.items()})
     win.insert(0, "Window", [f"{w * WINDOW_SIZE // 1000}k-{(w + 1) * WINDOW_SIZE // 1000}k"
                              for w in range(len(win))])
-    save_table(win, RESULTS_DIR / "part1_majority_share_per_window", float_fmt="%.1f")
+    save_table(win, TABLES_DIR / "majority_share_per_window", float_fmt="%.1f")
 
     fig_path = plot_class_distribution(all_shares)
-    print(f"Saved tables to {RESULTS_DIR} and figure to {fig_path}")
+    print(f"Saved tables to {TABLES_DIR} and figure to {fig_path}")
 
 
 if __name__ == "__main__":

@@ -101,9 +101,9 @@ because LED has 10 almost balanced classes.
 A drift does not always change the class distribution, but when it does, it
 also changes the "easy" baseline accuracy. To see this, I computed the share of
 every class in the 20 windows of 5,000 instances (Figure 1). The majority-class
-share of each window is saved in `results/part1_majority_share_per_window.csv`.
+share of each window is saved in `tables/majority_share_per_window.csv`.
 
-![Figure 1](../figures/part1_class_distribution.png)
+![Figure 1](figures/class_distribution.png)
 
 **Figure 1.** Share of each class in each window of 5,000 instances. Dashed lines
 show the drift centres, and grey areas show the gradual drift windows.

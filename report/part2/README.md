@@ -134,7 +134,7 @@ experiments:
 1. **Smoke test.** Every classifier ran on every stream for 2,000 instances
    with `prequential_evaluation`, and so did ARF with each of the three selected
    detectors and `disable_background_learner=True` (the Part 3.3 setting).
-   All runs worked (`results/part2_smoke_test.md`). These accuracies are only for
+   All runs worked (`tables/smoke_test.md`). These accuracies are only for
    checking, not results, because 2,000 instances is too short.
 2. **Error signal.** A classifier may return `None` when it cannot predict yet.
    CapyMOA's evaluator counts this as class 0, so my error signal does the same
@@ -149,7 +149,7 @@ experiments:
 python src/part2_methods.py
 ```
 
-It needs the synthetic streams from Part 1. It writes `results/part2_classifiers`,
-`results/part2_detectors` (all nine detectors with their defaults and the grids of
-Table 3 of the assignment), `results/part2_smoke_test` and
-`results/part2_detector_screening`. On my laptop it takes about 35 seconds.
+It needs the synthetic streams from Part 1. It writes `tables/classifiers`,
+`tables/detectors` (all nine detectors with their defaults and the grids of
+Table 3 of the assignment), `tables/smoke_test` and
+`tables/detector_screening`. On my laptop it takes about 35 seconds.

@@ -8,7 +8,7 @@ import numpy as np
 import config  # noqa: F401
 from config import MAX_DETECTION_DELAY, N_INSTANCES
 from methods import make_classifier, predicted_index
-from streams import drift_windows, load_stream
+from streams import drift_windows, load_drifts, load_stream
 
 from capymoa.drift.eval_detector import EvaluateDriftDetector
 
@@ -89,3 +89,35 @@ def pool_scores(scores):
         "f1": f1_score(precision, recall),
         "delay": sum(delays) / sum(detected) if sum(detected) > 0 else float("nan"),
     }
+
+
+def per_drift_detections(alarms, stream_name, max_delay=MAX_DETECTION_DELAY):
+    """What happened at every true drift, with the same rule as EvaluateDriftDetector.
+
+    An alarm is correct for a drift if it falls in [start, end + max_delay].
+    The delay is measured from the drift start (as m.mdt does) and also from
+    the drift centre, which is fairer for gradual drifts.
+    """
+    alarms = np.asarray(alarms)
+    rows = []
+    for d in load_drifts(stream_name):
+        inside = alarms[(alarms >= d["start"]) & (alarms <= d["end"] + max_delay)]
+        first = int(inside[0]) if len(inside) else None
+        rows.append({
+            "type": d["type"],
+            "position": d["position"],
+            "start": d["start"],
+            "end": d["end"],
+            "detected": first is not None,
+            "first_alarm": first,
+            "alarms_in_window": len(inside),
+            "delay_from_start": first - d["start"] if first is not None else np.nan,
+            "delay_from_centre": first - d["position"] if first is not None else np.nan,
+        })
+    return rows
+
+
+def false_alarm_positions(alarms, stream_name, max_delay=MAX_DETECTION_DELAY):
+    """Alarms that are outside every acceptance window."""
+    windows = [(d["start"], d["end"] + max_delay) for d in load_drifts(stream_name)]
+    return [a for a in alarms if not any(lo <= a <= hi for lo, hi in windows)]

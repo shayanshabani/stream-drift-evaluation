@@ -19,16 +19,20 @@ src/
   part1_streams.py    Part 1: generate synthetic streams + stream properties table
   part2_methods.py    Part 2: settings tables, smoke test, detector screening
   part3_1_classifiers.py  Part 3.1: 5 classifiers x 5 streams (accuracy, kappa, runtime)
+  part3_2_detectors.py    Part 3.2: drift detectors on the synthetic streams + sensitivity
 env/
   requirements.txt    pinned Python packages
-report/
-  part1.md            write-up of Part 1
-  part2.md            write-up of Part 2
-  part3_1.md          write-up of Part 3.1
-results/              generated tables (.csv and .md)
-figures/              generated plots (.png)
-data/                 datasets and generated ARFF files (not in git, re-created by the code)
+report/               one folder per part
+  part1/              README.md (write-up), tables/, figures/
+  part2/              README.md, tables/
+  part3_1/            README.md, tables/, figures/
+  part3_2/            README.md, tables/, figures/
+data/                 datasets, generated ARFF files and cached raw results
+                      (not in git, re-created by the code)
 ```
+
+Every script writes its tables (`.csv` and `.md`) and figures (`.png`) into
+`report/<part>/tables/` and `report/<part>/figures/`, next to the write-up of that part.
 
 ## Setup
 
@@ -54,6 +58,7 @@ python src/part1_streams.py              # Part 1
 python src/part1_streams.py --overwrite  # regenerate the synthetic ARFF files
 python src/part2_methods.py              # Part 2 (needs the Part 1 streams)
 python src/part3_1_classifiers.py        # Part 3.1 (add --skip-run to only redo tables/plots)
+python src/part3_2_detectors.py          # Part 3.2
 ```
 
 The real datasets (CovtypeNorm and Airlines, about 20 MB) are downloaded into
@@ -64,11 +69,12 @@ streams from these files.
 
 ## Outputs
 
-| Part | Tables (`results/`) | Figures (`figures/`) |
-|------|---------------------|----------------------|
-| 1 | `part1_stream_properties`, `part1_majority_share_per_window` | `part1_class_distribution.png` |
-| 2 | `part2_classifiers`, `part2_detectors`, `part2_smoke_test`, `part2_detector_screening` | – |
-| 3.1 | `part3_1_accuracy`, `part3_1_kappa`, `part3_1_kappa_t`, `part3_1_rank_summary`, `part3_1_kappa_t_baselines`, `part3_1_windowed_accuracy`, `part3_1_drift_response(_detail)`, `part3_1_runtime`, `part3_1_tradeoff`, `part3_1_hardware.txt` | `part3_1_prequential_*.png`, `part3_1_rolling_accuracy_synthetic.png`, `part3_1_tradeoff.png` |
+| Part | Tables (`report/<part>/tables/`) | Figures (`report/<part>/figures/`) |
+|------|----------------------------------|------------------------------------|
+| 1 | `stream_properties`, `majority_share_per_window` | `class_distribution.png` |
+| 2 | `classifiers`, `detectors`, `smoke_test`, `detector_screening` | – |
+| 3.1 | `accuracy`, `kappa`, `kappa_t`, `rank_summary`, `kappa_t_baselines`, `windowed_accuracy`, `drift_response(_detail)`, `runtime`, `tradeoff`, `hardware.txt` | `prequential_*.png`, `rolling_accuracy_synthetic.png`, `tradeoff.png` |
+| 3.2 | `detection_results`, `per_drift`, `delay_by_drift_type`, `shared_events`, `sensitivity_pooled`, `sensitivity_per_stream`, `alarms.json` | `alarm_timeline.png`, `sensitivity.png`, `shared_events.png` |
 
 ## Hardware and running time
 
@@ -80,3 +86,4 @@ streams from these files.
 | `part1_streams.py` | about 25 s (including the first download of the real datasets) |
 | `part2_methods.py` | about 35 s |
 | `part3_1_classifiers.py` | about 5 min (25 timed runs, one at a time) |
+| `part3_2_detectors.py` | about 30 s |

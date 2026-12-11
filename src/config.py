@@ -12,8 +12,7 @@ from pathlib import Path
 ROOT_DIR = Path(__file__).resolve().parent.parent
 DATA_DIR = ROOT_DIR / "data"                 # real datasets (auto-downloaded)
 SYNTHETIC_DIR = DATA_DIR / "synthetic"       # generated ARFF + drift JSON files
-RESULTS_DIR = ROOT_DIR / "results"           # tables (csv / md)
-FIGURES_DIR = ROOT_DIR / "figures"           # plots
+REPORT_DIR = ROOT_DIR / "report"             # one folder per part: README + tables + figures
 
 # Must be set before capymoa.datasets is used.
 os.environ.setdefault("CAPYMOA_DATASETS_DIR", str(DATA_DIR))
@@ -35,6 +34,18 @@ MAX_DETECTION_DELAY = 1_000                  # acceptance window after a drift e
 
 
 def ensure_dirs():
-    """Create the output folders if they do not exist yet."""
-    for d in (DATA_DIR, SYNTHETIC_DIR, RESULTS_DIR, FIGURES_DIR):
+    """Create the data folders if they do not exist yet."""
+    for d in (DATA_DIR, SYNTHETIC_DIR):
         d.mkdir(parents=True, exist_ok=True)
+
+
+def part_dirs(part):
+    """Output folders of one part, e.g. part_dirs("part3_1").
+
+    Returns (tables_dir, figures_dir) inside report/<part>/, next to the
+    write-up of that part. The tables folder is created here; the figures
+    folder is created when the first figure is saved.
+    """
+    tables = REPORT_DIR / part / "tables"
+    tables.mkdir(parents=True, exist_ok=True)
+    return tables, REPORT_DIR / part / "figures"

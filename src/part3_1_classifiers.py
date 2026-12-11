@@ -25,11 +25,10 @@ import config
 from config import (
     ALL_STREAMS,
     DATA_DIR,
-    FIGURES_DIR,
     N_INSTANCES,
-    RESULTS_DIR,
     SYNTHETIC_STREAMS,
     WINDOW_SIZE,
+    part_dirs,
 )
 from evaluation import (
     majority_accuracy,
@@ -43,6 +42,7 @@ from plotting import CLASSIFIER_STYLE, mark_drifts, plt, save
 from streams import load_drifts
 from utils import hardware_info, save_table
 
+TABLES_DIR, FIGURES_DIR = part_dirs("part3_1")
 CACHE_DIR = DATA_DIR / "cache"
 METRICS_FILE = CACHE_DIR / "part3_1_metrics.json"
 SIGNALS_FILE = CACHE_DIR / "part3_1_signals.npz"
@@ -240,7 +240,7 @@ def plot_all_windowed(df):
         ax.set_title(f"Prequential accuracy per window of {WINDOW_SIZE:,} instances: {s}",
                      loc="left")
         ax.legend(loc="center left", bbox_to_anchor=(1.0, 0.5))
-        paths.append(save(fig, FIGURES_DIR / f"part3_1_prequential_{i}_{s}.png"))
+        paths.append(save(fig, FIGURES_DIR / f"prequential_{i}_{s}.png"))
     return paths
 
 
@@ -261,7 +261,7 @@ def plot_rolling(signals):
     fig.suptitle(f"Rolling accuracy over the last {ROLLING_WIDTH:,} instances "
                  "(synthetic streams)", x=0.01, ha="left")
     fig.tight_layout()
-    return save(fig, FIGURES_DIR / "part3_1_rolling_accuracy_synthetic.png")
+    return save(fig, FIGURES_DIR / "rolling_accuracy_synthetic.png")
 
 
 def plot_tradeoff(df):
@@ -289,32 +289,32 @@ def plot_tradeoff(df):
     axes[-1].legend(loc="center left", bbox_to_anchor=(1.0, 0.5))
     fig.suptitle("Accuracy vs. runtime per instance", x=0.01, ha="left")
     fig.tight_layout()
-    return save(fig, FIGURES_DIR / "part3_1_tradeoff.png")
+    return save(fig, FIGURES_DIR / "tradeoff.png")
 
 
 # main
 def analyse():
     df, signals, hardware = load_results()
-    out = RESULTS_DIR
+    out = TABLES_DIR
 
     for metric, table in effectiveness_tables(df).items():
-        print(save_table(table, out / f"part3_1_{metric}", float_fmt="%.2f"), "\n")
-    print(save_table(rank_summary(df), out / "part3_1_rank_summary", float_fmt="%.2f"), "\n")
-    print(save_table(baseline_table(df, signals), out / "part3_1_kappa_t_baselines",
+        print(save_table(table, out / metric, float_fmt="%.2f"), "\n")
+    print(save_table(rank_summary(df), out / "rank_summary", float_fmt="%.2f"), "\n")
+    print(save_table(baseline_table(df, signals), out / "kappa_t_baselines",
                      float_fmt="%.2f"), "\n")
-    print(save_table(runtime_table(df), out / "part3_1_runtime", float_fmt="%.2f"), "\n")
-    print(save_table(tradeoff_table(df), out / "part3_1_tradeoff", float_fmt="%.2f"), "\n")
+    print(save_table(runtime_table(df), out / "runtime", float_fmt="%.2f"), "\n")
+    print(save_table(tradeoff_table(df), out / "tradeoff", float_fmt="%.2f"), "\n")
 
     detail, summary = drift_tables(signals)
-    save_table(detail, out / "part3_1_drift_response_detail", float_fmt="%.1f")
-    print(save_table(summary, out / "part3_1_drift_response", float_fmt="%.1f"), "\n")
+    save_table(detail, out / "drift_response_detail", float_fmt="%.1f")
+    print(save_table(summary, out / "drift_response", float_fmt="%.1f"), "\n")
 
     win = pd.DataFrame([[r.stream, r.classifier] + r.windowed_accuracy
                         for r in df.itertuples()],
                        columns=["Stream", "Classifier"] +
                        [f"{(w + 1) * WINDOW_SIZE // 1000}k" for w in range(N_INSTANCES // WINDOW_SIZE)])
-    save_table(win, out / "part3_1_windowed_accuracy", float_fmt="%.1f")
-    (out / "part3_1_hardware.txt").write_text(hardware + "\n")
+    save_table(win, out / "windowed_accuracy", float_fmt="%.1f")
+    (out / "hardware.txt").write_text(hardware + "\n")
 
     figs = plot_all_windowed(df) + [plot_rolling(signals), plot_tradeoff(df)]
     print("Figures:", *[f.name for f in figs], sep="\n  ")

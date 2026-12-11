@@ -23,7 +23,7 @@ runtimes can be compared fairly. Some details:
 - I also stored the predictions and the true labels (`store_predictions=True`,
   `store_y=True`). From them I made the 0/1 error signal of every run (a `None`
   prediction counts as class 0, the same as in the evaluator). I used this signal for
-  a more detailed analysis of the drops after each drift (Section 3.1.4).
+  a more detailed analysis of the drops after each drift.
 - **Timing.** The runtime is the wall-clock time measured by `prequential_evaluation`
   (`results.wallclock()`), and the runtime per instance is this time divided by
   100,000. The 25 runs were done one after another, in one process, and the laptop
@@ -157,23 +157,23 @@ Figures 2–6 show the accuracy in each of the 20 windows of 5,000 instances, wi
 line per classifier. On the synthetic streams, the dashed lines show the true drift
 centres and the grey bands show the gradual drift windows.
 
-![Figure 2](../figures/part3_1_prequential_1_CovtypeNorm.png)
+![Figure 2](figures/prequential_1_CovtypeNorm.png)
 
 **Figure 2.** Prequential accuracy over time on CovtypeNorm (windows of 5,000 instances).
 
-![Figure 3](../figures/part3_1_prequential_2_Airlines.png)
+![Figure 3](figures/prequential_2_Airlines.png)
 
 **Figure 3.** Prequential accuracy over time on Airlines.
 
-![Figure 4](../figures/part3_1_prequential_3_S1_AGR_Abrupt.png)
+![Figure 4](figures/prequential_3_S1_AGR_Abrupt.png)
 
 **Figure 4.** Prequential accuracy over time on S1_AGR_Abrupt (abrupt drifts at 20k, 40k, 60k, 80k).
 
-![Figure 5](../figures/part3_1_prequential_4_S2_SEA_Gradual.png)
+![Figure 5](figures/prequential_4_S2_SEA_Gradual.png)
 
 **Figure 5.** Prequential accuracy over time on S2_SEA_Gradual (gradual drifts, width 5,000).
 
-![Figure 6](../figures/part3_1_prequential_5_S3_LED_Mixed.png)
+![Figure 6](figures/prequential_5_S3_LED_Mixed.png)
 
 **Figure 6.** Prequential accuracy over time on S3_LED_Mixed (abrupt at 20k and 60k, gradual at 40k and 80k).
 
@@ -200,14 +200,14 @@ measured:
   concept, minus 2 points of tolerance. (The new concept can be harder than the old
   one, so I cannot always expect the old accuracy again.)
 
-![Figure 7](../figures/part3_1_rolling_accuracy_synthetic.png)
+![Figure 7](figures/rolling_accuracy_synthetic.png)
 
 **Figure 7.** Rolling accuracy over the last 1,000 instances on the three synthetic streams.
 
 **Table 9.** Drop and recovery after the four drifts of each synthetic stream (mean
 over the four drifts; the maximum drop is also given). Every classifier got back to
 its normal level before the next drift in all 12 cases. The values for each single
-drift are in `results/part3_1_drift_response_detail.md`.
+drift are in `tables/drift_response_detail.md`.
 
 | Stream | Classifier | Mean drop (points) | Max drop (points) | Mean recovery (instances) |
 |---|---|--:|--:|--:|
@@ -304,7 +304,7 @@ stream. The dotted line connects the **Pareto-optimal** classifiers: those for w
 no other classifier is both at least as accurate and at least as fast (and strictly
 better in one of the two).
 
-![Figure 8](../figures/part3_1_tradeoff.png)
+![Figure 8](figures/tradeoff.png)
 
 **Figure 8.** Accuracy vs. runtime per instance (log scale). The dotted line is the Pareto front.
 
@@ -354,4 +354,4 @@ python src/part3_1_classifiers.py --skip-run  # only tables and plots, from data
 
 It needs the synthetic streams from Part 1. The full run takes about 5 minutes on my
 laptop (about 4.5 minutes of it is the 25 timed runs). The tables are written to
-`results/part3_1_*` and the figures to `figures/part3_1_*`.
+`tables/` and the figures to `figures/`.

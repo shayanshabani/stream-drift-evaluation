@@ -14,7 +14,7 @@ Run:  python src/part2_methods.py
 """
 
 import config
-from config import ALL_STREAMS, RESULTS_DIR, SYNTHETIC_STREAMS
+from config import ALL_STREAMS, SYNTHETIC_STREAMS, part_dirs
 from detection import hoeffding_error_signal, pool_scores, run_detector, score_alarms
 from methods import (
     CLASSIFIER_NAMES,
@@ -33,6 +33,7 @@ import pandas as pd
 from capymoa.evaluation import prequential_evaluation
 
 SMOKE_TEST_INSTANCES = 2_000
+TABLES_DIR, _ = part_dirs("part2")
 
 
 def settings_tables():
@@ -111,12 +112,12 @@ def main():
 
     print("== Settings")
     clf_table, det_table = settings_tables()
-    print(save_table(clf_table, RESULTS_DIR / "part2_classifiers"), "\n")
-    print(save_table(det_table, RESULTS_DIR / "part2_detectors"), "\n")
+    print(save_table(clf_table, TABLES_DIR / "classifiers"), "\n")
+    print(save_table(det_table, TABLES_DIR / "detectors"), "\n")
 
     print(f"== Smoke test ({SMOKE_TEST_INSTANCES:,} instances per stream)")
     smoke = smoke_test()
-    print(save_table(smoke, RESULTS_DIR / "part2_smoke_test", float_fmt="%.2f"), "\n")
+    print(save_table(smoke, TABLES_DIR / "smoke_test", float_fmt="%.2f"), "\n")
 
     print("== HoeffdingTree error signals")
     signals = {}
@@ -127,7 +128,7 @@ def main():
 
     print("\n== Detector screening (defaults, pooled over 3 streams = 12 drifts)")
     screening = screen_detectors(signals)
-    print(save_table(screening, RESULTS_DIR / "part2_detector_screening", float_fmt="%.3f"))
+    print(save_table(screening, TABLES_DIR / "detector_screening", float_fmt="%.3f"))
 
 
 if __name__ == "__main__":
