@@ -1,3 +1,6 @@
+# CS533 Information Retrieval Systems, Fall 2026, Assignment No. 3
+# Mohammadshayan Shabani (22601496), m.shabani@bilkent.edu.tr
+
 """Part 3.3: effect of the drift detectors inside stream classifiers.
 
 (a) Single model: DriftResetHT (HoeffdingTree reset by a detector) with each of

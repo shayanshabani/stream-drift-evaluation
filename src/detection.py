@@ -1,3 +1,6 @@
+# CS533 Information Retrieval Systems, Fall 2026, Assignment No. 3
+# Mohammadshayan Shabani (22601496), m.shabani@bilkent.edu.tr
+
 """Helpers for drift detection: error signal, alarms and scoring.
 
 Used by the detector check in Part 2 and by the full evaluation in Part 3.2.

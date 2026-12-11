@@ -1,3 +1,6 @@
+# CS533 Information Retrieval Systems, Fall 2026, Assignment No. 3
+# Mohammadshayan Shabani (22601496), m.shabani@bilkent.edu.tr
+
 """Part 1: prepare the five data streams and describe them.
 
 Steps:

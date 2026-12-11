@@ -1,3 +1,6 @@
+# CS533 Information Retrieval Systems, Fall 2026, Assignment No. 3
+# Mohammadshayan Shabani (22601496), m.shabani@bilkent.edu.tr
+
 """Prequential (test-then-train) evaluation, shared by Part 3.1 and 3.3."""
 
 import numpy as np

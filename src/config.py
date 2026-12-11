@@ -1,3 +1,6 @@
+# CS533 Information Retrieval Systems, Fall 2026, Assignment No. 3
+# Mohammadshayan Shabani (22601496), m.shabani@bilkent.edu.tr
+
 """Shared settings for all parts of the assignment.
 
 Every script imports this module first. It also sets CAPYMOA_DATASETS_DIR so

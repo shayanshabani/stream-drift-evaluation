@@ -1,9 +1,12 @@
+# CS533 Information Retrieval Systems, Fall 2026, Assignment No. 3
+# Mohammadshayan Shabani (22601496), m.shabani@bilkent.edu.tr
+
 """Reproduce all parts of CS533 Assignment 3 with one command.
 
-    python main.py                     # run every part, in order
-    python main.py --parts 3.2 3.3     # run only some parts
-    python main.py --skip-run          # Parts 3.1 and 3.3: only remake tables and
-                                       # figures from the cached raw results
+    python src/main.py                    # run every part, in order
+    python src/main.py --parts 3.2 3.3    # run only some parts
+    python src/main.py --skip-run         # Parts 3.1 and 3.3: only remake tables
+                                          # and figures from the cached raw results
 
 Each part runs as a separate Python process (with this same interpreter), so
 every part starts its own Java virtual machine and the timings of one part are
@@ -16,7 +19,7 @@ import sys
 import time
 from pathlib import Path
 
-SRC = Path(__file__).resolve().parent / "src"
+SRC = Path(__file__).resolve().parent   # this file is in src/, next to the part scripts
 
 # part -> (script, short description, supports --skip-run)
 PARTS = {

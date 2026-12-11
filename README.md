@@ -5,41 +5,41 @@ Quantitative analysis of stability-plasticity trade-offs, detection delay, and d
 - **Course:** CS533 Information Retrieval Systems, Fall 2026
 - **Assignment:** No. 3 – Concept Drift Detection and Adaptation in Evolving Data Streams
 - **Student:** Mohammadshayan Shabani (22601496)
+
+The full report is `report/report.pdf` (LaTeX source: `report/report.tex`).
+
 ## Repository structure
 
 ```
 src/
-  config.py           shared settings (paths, N, drift positions, seeds, window size)
-  streams.py          builds / saves / loads the 5 streams (used by all parts)
-  utils.py            small helpers (saving tables, hardware info)
-  methods.py          the 5 classifiers and 9 detectors (one place for all settings)
-  detection.py        error signal, running a detector, scoring alarms
-  evaluation.py       prequential evaluation of one learner (metrics, runtime, errors)
-  plotting.py         common plot style (fixed colour per method, drift marks)
-  part1_streams.py    Part 1: generate synthetic streams + stream properties table
-  part2_methods.py    Part 2: settings tables, smoke test, detector screening
-  part3_1_classifiers.py  Part 3.1: 5 classifiers x 5 streams (accuracy, kappa, runtime)
-  part3_2_detectors.py    Part 3.2: drift detectors on the synthetic streams + sensitivity
+  main.py                 runs all parts in order with one command
+  config.py               shared settings (paths, N, drift positions, seeds, window size)
+  streams.py              builds, saves and loads the 5 streams
+  methods.py              the 5 classifiers, the 9 detectors and the reset wrapper (DriftResetHT)
+  detection.py            error signal, running a detector, scoring alarms
+  evaluation.py           prequential evaluation of one learner (metrics, runtime, errors)
+  plotting.py             common plot style (one colour per method, drift marks)
+  utils.py                small helpers (saving tables, hardware info)
+  part1_streams.py        Part 1: generate the synthetic streams, stream properties
+  part2_methods.py        Part 2: settings tables, smoke test, detector screening
+  part3_1_classifiers.py  Part 3.1: 5 classifiers on 5 streams (accuracy, kappa, runtime)
+  part3_2_detectors.py    Part 3.2: drift detectors on the synthetic streams, sensitivity
   part3_3_adaptation.py   Part 3.3: detectors inside HT (reset wrapper) and ARF
-main.py               runs all parts in order with one command
 env/
-  requirements.txt    pinned Python packages
-report/               one folder per part
-  part1/              README.md (write-up), tables/, figures/
-  part2/              README.md, tables/
-  part3_1/            README.md, tables/, figures/
-  part3_2/            README.md, tables/, figures/
-  part3_3/            README.md, tables/, figures/
-data/                 datasets, generated ARFF files and cached raw results
-                      (not in git, re-created by the code)
+  requirements.txt        pinned Python packages
+report/
+  report.tex, report.pdf  the final report
+  part1/ ... part3_3/     notes (README.md), tables/ and figures/ of each part
+data/                     datasets, generated ARFF files and cached raw results
+                          (not in git, created again by the code)
 ```
 
-Every script writes its tables (`.csv` and `.md`) and figures (`.png`) into
-`report/<part>/tables/` and `report/<part>/figures/`, next to the write-up of that part.
+Each part script writes its tables (`.csv` and `.md`) to `report/<part>/tables/`
+and its figures (`.png`) to `report/<part>/figures/`.
 
 ## Setup
 
-1. Install **Java JDK 17** (CapyMOA runs MOA inside a Java virtual machine):
+1. Install Java JDK 17 (CapyMOA runs MOA inside a Java virtual machine):
    ```bash
    sudo apt install openjdk-17-jdk-headless   # Ubuntu
    java -version                              # should report 17
@@ -54,30 +54,33 @@ Every script writes its tables (`.csv` and `.md`) and figures (`.png`) into
 
 ## How to run
 
-To reproduce **everything** with one command (with the virtual environment active):
+Run everything with one command (virtual environment active, from the repository root):
 
 ```bash
-python main.py                    # all parts in order: 1, 2, 3.1, 3.2, 3.3
-python main.py --parts 3.2 3.3    # only some parts
-python main.py --skip-run         # 3.1 and 3.3: only remake tables/figures from data/cache
+python src/main.py                    # all parts in order: 1, 2, 3.1, 3.2, 3.3
+python src/main.py --parts 3.2 3.3    # only some parts
+python src/main.py --skip-run         # 3.1 and 3.3: only remake tables and figures from data/cache
 ```
 
-`main.py` runs each part script below as its own process and stops if one fails.
-The parts can also be run one by one (the order matters: Part 1 creates the
-streams, and Part 3.3 uses the detection results of Part 3.2):
+`src/main.py` runs each part script as a separate process and stops if one of them fails.
+The parts can also be run one by one. The order matters: Part 1 creates the
+streams, and Part 3.3 uses the detection results of Part 3.2.
 
 ```bash
 python src/part1_streams.py              # Part 1
-python src/part1_streams.py --overwrite  # regenerate the synthetic ARFF files
-python src/part2_methods.py              # Part 2 (needs the Part 1 streams)
-python src/part3_1_classifiers.py        # Part 3.1 (add --skip-run to only redo tables/plots)
+python src/part1_streams.py --overwrite  # generate the synthetic ARFF files again
+python src/part2_methods.py              # Part 2
+python src/part3_1_classifiers.py        # Part 3.1 (--skip-run: only tables and plots)
 python src/part3_2_detectors.py          # Part 3.2
-python src/part3_3_adaptation.py         # Part 3.3 (needs 3.2; add --skip-run to only redo tables/plots)
+python src/part3_3_adaptation.py         # Part 3.3 (--skip-run: only tables and plots)
 ```
 
+The scripts also work when started from another folder, because all paths are
+set relative to the repository.
+
 The real datasets (CovtypeNorm and Airlines, about 20 MB) are downloaded into
-`./data` the first time they are used. The synthetic streams are written to
-`./data/synthetic/` as ARFF files (exactly 100,000 instances each). Their true
+`./data` the first time they are used. The synthetic streams are saved to
+`./data/synthetic/` as ARFF files with exactly 100,000 instances, and their true
 drift positions are saved next to them in a JSON file. All later parts load the
 streams from these files.
 
@@ -105,5 +108,5 @@ streams from these files.
 | `part3_3_adaptation.py` | about 18 min (89 runs; the HT runs use the slower Python loop) |
 | `main.py` (all parts) | about 25 min |
 
-The accuracy, κ and detection results are exactly the same in every run (fixed
-seeds). Only the measured runtimes change a little (about 5–15%) between runs.
+Accuracy, κ and the detection results are the same in every run (fixed seeds).
+Only the measured runtimes change a little between runs (about 5–15%).

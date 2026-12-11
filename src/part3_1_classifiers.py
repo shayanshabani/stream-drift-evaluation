@@ -1,3 +1,6 @@
+# CS533 Information Retrieval Systems, Fall 2026, Assignment No. 3
+# Mohammadshayan Shabani (22601496), m.shabani@bilkent.edu.tr
+
 """Part 3.1: evaluate the five classifiers on the five streams.
 
 For every classifier-stream pair (prequential, N = 100,000):

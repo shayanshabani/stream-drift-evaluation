@@ -1,3 +1,6 @@
+# CS533 Information Retrieval Systems, Fall 2026, Assignment No. 3
+# Mohammadshayan Shabani (22601496), m.shabani@bilkent.edu.tr
+
 """Part 3.2: evaluate the three drift detectors on the synthetic streams.
 
 Protocol: a HoeffdingTree (defaults, never reset) runs prequentially on each
