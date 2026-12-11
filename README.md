@@ -5,6 +5,7 @@ Quantitative analysis of stability-plasticity trade-offs, detection delay, and d
 - **Course:** CS533 Information Retrieval Systems, Fall 2026
 - **Assignment:** No. 3 – Concept Drift Detection and Adaptation in Evolving Data Streams
 - **Student:** Mohammadshayan Shabani (22601496)
+- **Email:** m.shabani@bilkent.edu.tr
 
 The full report is `report/report.pdf` (LaTeX source: `report/report.tex`).
 
