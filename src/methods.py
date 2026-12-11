@@ -1,9 +1,11 @@
-"""Part 2: the classifiers and drift detectors used in the experiments.
+"""The classifiers and drift detectors used in the experiments (Part 2),
+and the detector-triggered reset wrapper of Part 3.3(a).
 
 All other scripts create their methods only through this module, so every
 experiment uses exactly the same settings:
     make_classifier(name, schema)   -> a new CapyMOA classifier
     make_detector(name, **params)   -> a new CapyMOA drift detector
+    DriftResetHT(schema, detector)  -> HoeffdingTree reset by a detector
 """
 
 import inspect
@@ -12,6 +14,7 @@ import config  # noqa: F401
 from config import ENSEMBLE_SIZE, RANDOM_SEED
 
 from capymoa import drift
+from capymoa.base import Classifier
 from capymoa.classifier import (
     KNN,
     AdaptiveRandomForestClassifier,
@@ -100,3 +103,59 @@ def predicted_index(prediction):
     reported by the evaluators.
     """
     return 0 if prediction is None else prediction
+
+
+# ---------------------------------------------------------------- Part 3.3
+class DriftResetHT(Classifier):
+    """HoeffdingTree that is replaced by a new, empty tree when the detector fires.
+
+    In every training step it
+      (1) computes the 0/1 error of the current tree on the instance
+          (a None prediction counts as class 0) and feeds it to the detector,
+      (2) if the detector signals a drift, replaces the tree with a new, empty
+          HoeffdingTree with the same hyperparameters, and
+      (3) trains the (possibly new) tree on the instance.
+    """
+
+    def __init__(self, schema, detector, random_seed=RANDOM_SEED):
+        super().__init__(schema=schema, random_seed=random_seed)
+        self.detector = detector          # a new detector object per run
+        self.model = make_classifier("HT", schema)
+        self.resets = []                  # positions (1-based) of the resets
+        self.n_trained = 0
+
+    def __str__(self):
+        return f"DriftResetHT({self.detector})"
+
+    def predict(self, instance):
+        return self.model.predict(instance)
+
+    def predict_proba(self, instance):
+        return self.model.predict_proba(instance)
+
+    def train(self, instance):
+        self.n_trained += 1
+        error = predicted_index(self.model.predict(instance)) != instance.y_index   # (1)
+        self.detector.add_element(float(error))
+        if self.detector.detected_change():                                         # (2)
+            self.model = make_classifier("HT", self.schema)
+            self.resets.append(self.n_trained)
+        self.model.train(instance)                                                  # (3)
+
+
+def arf_drift_count(arf):
+    """Total number of drifts detected by the trees of a (trained) ARF.
+
+    MOA keeps this counter in a protected field of each ensemble member, so it
+    is read with Java reflection. With the background learner disabled, every
+    detected drift resets one tree.
+    """
+    moa = arf.moa_learner
+    ensemble_field = moa.getClass().getDeclaredField("ensemble")
+    ensemble_field.setAccessible(True)
+    total = 0
+    for member in ensemble_field.get(moa):
+        counter = member.getClass().getDeclaredField("numberOfDriftsDetected")
+        counter.setAccessible(True)
+        total += int(counter.get(member))
+    return total

@@ -20,6 +20,8 @@ src/
   part2_methods.py    Part 2: settings tables, smoke test, detector screening
   part3_1_classifiers.py  Part 3.1: 5 classifiers x 5 streams (accuracy, kappa, runtime)
   part3_2_detectors.py    Part 3.2: drift detectors on the synthetic streams + sensitivity
+  part3_3_adaptation.py   Part 3.3: detectors inside HT (reset wrapper) and ARF
+main.py               runs all parts in order with one command
 env/
   requirements.txt    pinned Python packages
 report/               one folder per part
@@ -27,6 +29,7 @@ report/               one folder per part
   part2/              README.md, tables/
   part3_1/            README.md, tables/, figures/
   part3_2/            README.md, tables/, figures/
+  part3_3/            README.md, tables/, figures/
 data/                 datasets, generated ARFF files and cached raw results
                       (not in git, re-created by the code)
 ```
@@ -51,7 +54,17 @@ Every script writes its tables (`.csv` and `.md`) and figures (`.png`) into
 
 ## How to run
 
-Run the scripts from the repository root, with the virtual environment active:
+To reproduce **everything** with one command (with the virtual environment active):
+
+```bash
+python main.py                    # all parts in order: 1, 2, 3.1, 3.2, 3.3
+python main.py --parts 3.2 3.3    # only some parts
+python main.py --skip-run         # 3.1 and 3.3: only remake tables/figures from data/cache
+```
+
+`main.py` runs each part script below as its own process and stops if one fails.
+The parts can also be run one by one (the order matters: Part 1 creates the
+streams, and Part 3.3 uses the detection results of Part 3.2):
 
 ```bash
 python src/part1_streams.py              # Part 1
@@ -59,6 +72,7 @@ python src/part1_streams.py --overwrite  # regenerate the synthetic ARFF files
 python src/part2_methods.py              # Part 2 (needs the Part 1 streams)
 python src/part3_1_classifiers.py        # Part 3.1 (add --skip-run to only redo tables/plots)
 python src/part3_2_detectors.py          # Part 3.2
+python src/part3_3_adaptation.py         # Part 3.3 (needs 3.2; add --skip-run to only redo tables/plots)
 ```
 
 The real datasets (CovtypeNorm and Airlines, about 20 MB) are downloaded into
@@ -75,6 +89,7 @@ streams from these files.
 | 2 | `classifiers`, `detectors`, `smoke_test`, `detector_screening` | – |
 | 3.1 | `accuracy`, `kappa`, `kappa_t`, `rank_summary`, `kappa_t_baselines`, `windowed_accuracy`, `drift_response(_detail)`, `runtime`, `tradeoff`, `hardware.txt` | `prequential_*.png`, `rolling_accuracy_synthetic.png`, `tradeoff.png` |
 | 3.2 | `detection_results`, `per_drift`, `delay_by_drift_type`, `shared_events`, `sensitivity_pooled`, `sensitivity_per_stream`, `alarms.json` | `alarm_timeline.png`, `sensitivity.png`, `shared_events.png` |
+| 3.3 | `single_*` and `ensemble_*` (`accuracy`, `kappa`, `worst_window`, `runtime`, `resets`), `windowed_accuracy`, `in_loop_detection`, `detection_vs_gain(_per_stream)`, `stress_test` | `single_windowed.png`, `ensemble_windowed.png`, `reset_overlay.png`, `f1_vs_gain.png` |
 
 ## Hardware and running time
 
@@ -87,3 +102,8 @@ streams from these files.
 | `part2_methods.py` | about 35 s |
 | `part3_1_classifiers.py` | about 5 min (25 timed runs, one at a time) |
 | `part3_2_detectors.py` | about 30 s |
+| `part3_3_adaptation.py` | about 18 min (89 runs; the HT runs use the slower Python loop) |
+| `main.py` (all parts) | about 25 min |
+
+The accuracy, κ and detection results are exactly the same in every run (fixed
+seeds). Only the measured runtimes change a little (about 5–15%) between runs.

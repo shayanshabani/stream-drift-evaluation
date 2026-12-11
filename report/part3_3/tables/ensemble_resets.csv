@@ -1,0 +1,6 @@
+Stream,ARF (no detection),ARF+HDDMAverage,ARF+CUSUM,ARF+ADWIN,ARF (default)
+CovtypeNorm,0.0,837.0,64.0,155.0,136.0
+Airlines,0.0,73.0,110.0,100.0,84.0
+S1_AGR_Abrupt,0.0,62.0,146.0,78.0,51.0
+S2_SEA_Gradual,0.0,38.0,41.0,40.0,39.0
+S3_LED_Mixed,0.0,479.0,283.0,81.0,64.0

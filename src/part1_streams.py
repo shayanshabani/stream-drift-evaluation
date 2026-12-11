@@ -15,13 +15,7 @@ import argparse
 from collections import Counter
 
 import config
-from config import (
-    N_INSTANCES,
-    SYNTHETIC_STREAMS,
-    WINDOW_SIZE,
-    ALL_STREAMS,
-    part_dirs,
-)
+from config import ALL_STREAMS, N_INSTANCES, WINDOW_SIZE, part_dirs
 from streams import generate_synthetic_streams, load_drifts, load_stream
 from utils import save_table
 

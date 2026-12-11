@@ -1,0 +1,11 @@
+| Detector    | Setting                                  |   HT+D resets |   HT+D false resets |   HT+D missed drifts |   HT+D accuracy |   ARF+D tree resets |   ARF+D accuracy |   HT+D change |   ARF+D change |
+|:------------|:-----------------------------------------|--------------:|--------------------:|---------------------:|----------------:|--------------------:|-----------------:|--------------:|---------------:|
+| HDDMAverage | default (drift_confidence=0.001)         |            20 |                   8 |                    2 |           80.31 |                 579 |            77.29 |          0.00 |           0.00 |
+| HDDMAverage | most sensitive (drift_confidence=0.005)  |            34 |                  20 |                    3 |           79.79 |                1751 |            76.98 |         -0.52 |          -0.30 |
+| HDDMAverage | least sensitive (drift_confidence=1e-06) |            15 |                   7 |                    4 |           80.19 |                 145 |            77.60 |         -0.12 |           0.31 |
+| CUSUM       | default (lambda_=50)                     |            16 |                   5 |                    1 |           80.31 |                 470 |            78.41 |          0.00 |           0.00 |
+| CUSUM       | most sensitive (lambda_=10)              |           136 |                 109 |                    1 |           79.53 |                7521 |            69.07 |         -0.79 |          -9.34 |
+| CUSUM       | least sensitive (lambda_=150)            |            15 |                   8 |                    5 |           79.11 |                 140 |            77.63 |         -1.21 |          -0.79 |
+| ADWIN       | default (delta=0.002)                    |            60 |                  18 |                    2 |           80.36 |                 199 |            78.03 |          0.00 |           0.00 |
+| ADWIN       | most sensitive (delta=0.05)              |            75 |                  32 |                    1 |           80.12 |                 412 |            78.14 |         -0.24 |           0.11 |
+| ADWIN       | least sensitive (delta=1e-05)            |            60 |                  21 |                    2 |           79.95 |                 129 |            77.71 |         -0.41 |          -0.32 |
