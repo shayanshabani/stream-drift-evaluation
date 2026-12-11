@@ -60,7 +60,7 @@ Run everything with one command (virtual environment active, from the repository
 ```bash
 python src/main.py                    # all parts in order: 1, 2, 3.1, 3.2, 3.3
 python src/main.py --parts 3.2 3.3    # only some parts
-python src/main.py --skip-run         # 3.1 and 3.3: only remake tables and figures from data/cache
+python src/main.py --skip-run         # 3.1 and 3.3: only remake tables and figures from data/cache; note that it only works after a full run
 ```
 
 `src/main.py` runs each part script as a separate process and stops if one of them fails.

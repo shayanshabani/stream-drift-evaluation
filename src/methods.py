@@ -70,7 +70,7 @@ DETECTOR_FAMILIES = {
 
 # The three detectors used in Part 3: in each family, the one with the best
 # pooled F1 in the default-settings screening of part2_methods.py
-# (see report/part2.md).
+# (see report/part2/README.md).
 SELECTED_DETECTORS = ["HDDMAverage", "CUSUM", "ADWIN"]
 
 # Table 3: main sensitivity parameter and the values to try.
